@@ -25,11 +25,12 @@
                     </p>
 
                 <?php else : ?>
-                    
-                    <?php // only clients that purchased on or after the 10th of February 2026 should see this content ?>
+
+                    <?php // only clients that purchased on or after the 10th of February 2026 should see this content 
+                    ?>
                     <?php if ($consent_type == 1 && $orderPlaced >= '2026-02-10 00:00:00') : ?>
-                        
-                        <?php if($package_code != "CBCS" && $package_code != "DDPCBCS") : ?>
+
+                        <?php if ($package_code != "CBCS" && $package_code != "DDPCBCS") : ?>
                             Hello,<br /><br />
 
                             Your consent order documents have now been drafted by our legal team, these are now available to download below.<br /><br />
@@ -150,15 +151,15 @@
                             C. LETTER OF EXPLANATION<br /><br />
 
                             Please read through all documents carefully, if any of the forms require amending please email amend@divorce-online.co.uk in the first instance and if we cannot resolve this via email we can then organise a mutually convenient time to call you back (some amendments may be subject to a fee if the information differs from what was originally submitted)<br /><br />
-                            <?php  
-                                // If the OrderPlaced date is before the cut off change the price from 65 tom 70
-                                $cutOffForFeeChange = '2026-07-13 00:00:00';
-                                $fee = '60.00';
-                                if($orderPlaced && $orderPlaced >= $cutOffForFeeChange) {
-                                    $fee = '62.00';
-                                }
-                                // Removed at the request of Stuart 12/08/2026
+                            <?php
+                            // If the OrderPlaced date is before the cut off change the price from 65 tom 70
+                            $cutOffForFeeChange = '2026-07-13 00:00:00';
+                            $fee = '60.00';
+                            if ($orderPlaced && $orderPlaced >= $cutOffForFeeChange) {
                                 $fee = '62.00';
+                            }
+                            // Removed at the request of Stuart 12/08/2026
+                            $fee = '62.00';
 
                             ?>
                             Once you are satisfied with the documents, please return them to our office at the address below for filing at court along with the court fee cheque/postal order for £<?= $fee; ?> made payable to HMCTS:-<br /><br />
@@ -169,15 +170,15 @@
                             Swindon, Wilts,<br />
                             SN5 7YJ<br /><br />
 
-                            <?php  
-                                // If the OrderPlaced date is before the cut off change the price from 65 tom 70
-                                $cutOffForFeeChange = '2026-07-13 00:00:00';
-                                $dTFee = '65.00';
-                                if($orderPlaced && $orderPlaced >= $cutOffForFeeChange) {
-                                    $dTFee = '70.00';
-                                }
-                                // Removed at the request of Stuart 12/08/2026
+                            <?php
+                            // If the OrderPlaced date is before the cut off change the price from 65 tom 70
+                            $cutOffForFeeChange = '2026-07-13 00:00:00';
+                            $dTFee = '65.00';
+                            if ($orderPlaced && $orderPlaced >= $cutOffForFeeChange) {
                                 $dTFee = '70.00';
+                            }
+                            // Removed at the request of Stuart 12/08/2026
+                            $dTFee = '70.00';
                             ?>
                             You can also make this payment via your Divorce Track or by calling the office on 01793 211 211 – this will incur an admin fee taking the total to £<?= $dTFee; ?><br /><br />
 
@@ -254,12 +255,12 @@
                                 <td>Form A</td>
                                 <td><a href="<?= base_url(); ?>createpdf/create_co_pdf/form_a/<?= $user_id; ?>/<?= $case_id; ?>" class="cus_download" target="_blank">Download</a></td>
                             </tr>
-                            
-                            <?php if(in_array($package_code, $codesToCheck)) : ?>
-                            <tr>
-                                <td>Clean Break Order</td>
-                                <td><a href="<?= base_url();?>consent-order/stream-file-clean-break/<?= $user_id; ?>" class="cus_download" target="_blank">Download</a></td>
-                            </tr>
+
+                            <?php if (in_array($package_code, $codesToCheck)) : ?>
+                                <tr>
+                                    <td>Clean Break Order</td>
+                                    <td><a href="<?= base_url(); ?>consent-order/stream-file-clean-break/<?= $user_id; ?>" class="cus_download" target="_blank">Download</a></td>
+                                </tr>
                             <?php endif; ?>
 
                             <?php $hide_section = ($consent_type == 1) ? "style='display:none;'" : ""; ?>
@@ -270,6 +271,11 @@
 
                             <?php if ($consent_type == 1) : ?>
                                 <tr>&nbsp;</tr>
+                            <?php elseif ($consent_type == 2) : ?>
+                                <tr>
+                                    <td>Consent Order Checklist</td>
+                                    <td><a href="<?= base_url(); ?>documents/CONSENT_ORDER/Consent_Order_Checklist_Paralegal.docx" class="cus_download" target="_blank">Download</a></td>
+                                </tr>
                             <?php else : ?>
                                 <tr>
                                     <td>Consent Order Checklist</td>
@@ -277,7 +283,7 @@
                                 </tr>
                             <?php endif; ?>
 
-                            <?php if(!in_array($package_code, $codesToCheck)) : ?>
+                            <?php if (!in_array($package_code, $codesToCheck)) : ?>
                                 <tr>
                                     <td>Consent Order Application</td>
                                     <td><a href="<?= base_url(); ?>createpdf/create_co_pdf/consent_order_application/<?= $user_id; ?>/<?= $case_id; ?>" class="cus_download" target="_blank">Download</a></td>
