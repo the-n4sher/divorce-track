@@ -20,6 +20,15 @@
   #court name
   $court_name = ucfirst($qdata['name_of_court'] );
 
+  // The form has seven postcode boxes. Strip whitespace and fill them in order,
+  // without assuming the postcode follows a UK format.
+  $postcodeToBoxes = static function ($postcode) {
+    $postcode = strtoupper(preg_replace('/\s+/', '', trim((string) ($postcode ?? ''))));
+    $characters = str_split($postcode);
+
+    return array_pad(array_slice($characters, 0, 7), 7, '');
+  };
+
   
   // Set default values for the a_postcode
   // Manually set Page 5
@@ -66,62 +75,7 @@
 		$app_address_country = $qdata["country_name_app"];
 
 
-		//we now need to find out if the post has 2, 3 or 4 characters in the first section for eg DB, ADFS YTR OR  TYG JUYH
-		$app_postcode_pieces = preg_split('/\s+/', $qdata["app_address_postcode"]);
-		$pos = strrpos($qdata["app_address_postcode"], " ");
-
-		if($pos == "")
-		{
-			if(strlen($qdata["app_address_postcode"]) == 6)
-			{
-				$app_postcode_pieces = str_split($qdata["app_address_postcode"], 3);
-				$qdata["app_address_postcode"] = $app_postcode_pieces[0]." ".$app_postcode_pieces[1];
-
-			}elseif(strlen($qdata["app_address_postcode"]) > 6){
-				$app_postcode_pieces = str_split($qdata["app_address_postcode"], 4);
-				$qdata["app_address_postcode"] = $app_postcode_pieces[0]." ".$app_postcode_pieces[1];
-			}
-		}
-
-
-
-		if(strlen($app_postcode_pieces[0]) == 2)
-		{
-
-			$app_postcode_pieces = str_split($qdata["app_address_postcode"]);
-			$a_postcode1 = isset($qdata["app_address_postcode"][0]) ? strtoupper($qdata["app_address_postcode"][0]) : "";
-			$a_postcode2 = isset($qdata["app_address_postcode"][1]) ? strtoupper($qdata["app_address_postcode"][1]) : "";
-			$a_postcode3 = isset($qdata["app_address_postcode"][2]) ? strtoupper($qdata["app_address_postcode"][2]) : "";
-			$a_postcode4 = isset($qdata["app_address_postcode"][3]) ? strtoupper($qdata["app_address_postcode"][3]) : "";
-			$a_postcode5 = isset($qdata["app_address_postcode"][4]) ? strtoupper($qdata["app_address_postcode"][4]) : "";
-			$a_postcode6 = isset($qdata["app_address_postcode"][5]) ? strtoupper($qdata["app_address_postcode"][5]) : "";
-			$a_postcode7 = ( isset($qdata["app_address_postcode"][6]) && $qdata["app_address_postcode"][6] != "") ? strtoupper($qdata["app_address_postcode"][6]) : "";
-			
-		}
-
-
-		if(strlen($app_postcode_pieces[0]) == 3)
-		{
-			$a_postcode1 = isset($qdata["app_address_postcode"][0]) ? strtoupper($qdata["app_address_postcode"][0]) : "";
-			$a_postcode2 = isset($qdata["app_address_postcode"][1]) ? strtoupper($qdata["app_address_postcode"][1]) : "";
-			$a_postcode3 = isset($qdata["app_address_postcode"][2]) ? strtoupper($qdata["app_address_postcode"][2]) : "";
-			$a_postcode4 = isset($qdata["app_address_postcode"][4]) ? strtoupper($qdata["app_address_postcode"][4]) : "";
-			$a_postcode5 = isset($qdata["app_address_postcode"][5]) ? strtoupper($qdata["app_address_postcode"][5]) : "";
-			$a_postcode6 = isset($qdata["app_address_postcode"][6]) ? strtoupper($qdata["app_address_postcode"][6]) : "";
-			$a_postcode7 = ( isset($qdata["app_address_postcode"][7]) && $qdata["app_address_postcode"][7] != "") ? strtoupper($qdata["app_address_postcode"][7]) : "";
-
-
-		}elseif(strlen($app_postcode_pieces[0]) == 4){
-
-			$a_postcode1 = isset($qdata["app_address_postcode"][0]) ? strtoupper($qdata["app_address_postcode"][0]) : "";
-			$a_postcode2 = isset($qdata["app_address_postcode"][1]) ? strtoupper($qdata["app_address_postcode"][1]) : "";
-			$a_postcode3 = isset($qdata["app_address_postcode"][2]) ? strtoupper($qdata["app_address_postcode"][2]) : "";
-			$a_postcode4 = isset($qdata["app_address_postcode"][3]) ? strtoupper($qdata["app_address_postcode"][3]) : "";
-			$a_postcode5 = isset($qdata["app_address_postcode"][5]) ? strtoupper($qdata["app_address_postcode"][5]) : "";
-			$a_postcode6 = isset($qdata["app_address_postcode"][6]) ? strtoupper($qdata["app_address_postcode"][6]) : "";
-			$a_postcode7 = isset($qdata["app_address_postcode"][7]) ? strtoupper($qdata["app_address_postcode"][7]) : "";
-
-		}
+		[$a_postcode1, $a_postcode2, $a_postcode3, $a_postcode4, $a_postcode5, $a_postcode6, $a_postcode7] = $postcodeToBoxes($qdata["app_address_postcode"] ?? '');
 
   }
  	
@@ -136,55 +90,7 @@
   // Get the country
 	$res_address_country = $qdata["country_name_res"];
 
-	//we now need to find out if the post has 3 or 4 characters in the first section for eg ADFS YTR OR  TYG JUYH
-	$res_postcode_pieces = preg_split('/\s+/', $qdata["res_address_postcode"]);
-
-	$pos = strrpos($qdata["res_address_postcode"], " ");
-	if($pos == "")
-	{
-		if(strlen($qdata["res_address_postcode"]) == 6)
-		{
-			$res_postcode_pieces = str_split($qdata["res_address_postcode"], 3);
-			$qdata["res_address_postcode"] = $res_postcode_pieces[0]." ".$res_postcode_pieces[1];
-
-		}elseif(strlen($qdata["res_address_postcode"]) > 6){
-			$res_postcode_pieces = str_split($qdata["res_address_postcode"], 4);
-			$qdata["res_address_postcode"] = $res_postcode_pieces[0]." ".$res_postcode_pieces[1];
-		}
-	}
-
-	$r_postcode1 = "";
-	$r_postcode2 = "";
-	$r_postcode3 = "";
-	$r_postcode4 = "";
-	$r_postcode5 = "";
-	$r_postcode6 = "";
-	$r_postcode7 = "";
-	$r_postcode8 = "";
-	
-	if($qdata['res_address_postcode'] != "")
-	{
-		
-		if(strlen($res_postcode_pieces[0]) == 3){
-			$r_postcode1 = isset($qdata["res_address_postcode"][0]) ? strtoupper($qdata["res_address_postcode"][0]) : "";
-			$r_postcode2 = isset($qdata["res_address_postcode"][1]) ? strtoupper($qdata["res_address_postcode"][1]) : "";
-			$r_postcode3 = isset($qdata["res_address_postcode"][2]) ? strtoupper($qdata["res_address_postcode"][2]) : "";
-			$r_postcode4 = isset($qdata["res_address_postcode"][4]) ? strtoupper($qdata["res_address_postcode"][4]) : "";
-			$r_postcode5 = isset($qdata["res_address_postcode"][5]) ? strtoupper($qdata["res_address_postcode"][5]) : "";
-			$r_postcode6 = isset($qdata["res_address_postcode"][6]) ? strtoupper($qdata["res_address_postcode"][6]) : "";
-			$r_postcode7 = ( isset($qdata["res_address_postcode"][7]) && $qdata["res_address_postcode"][7] != "")  ? strtoupper($qdata["res_address_postcode"][7]) : "";
-
-		}elseif(strlen($res_postcode_pieces[0]) == 4){
-
-			$r_postcode1 = isset($qdata["res_address_postcode"][0]) ? strtoupper($qdata["res_address_postcode"][0]) : "";
-			$r_postcode2 = isset($qdata["res_address_postcode"][1]) ? strtoupper($qdata["res_address_postcode"][1]) : "";
-			$r_postcode3 = isset($qdata["res_address_postcode"][2]) ? strtoupper($qdata["res_address_postcode"][2]) : "";
-			$r_postcode4 = isset($qdata["res_address_postcode"][3]) ? strtoupper($qdata["res_address_postcode"][3]) : "";
-			$r_postcode5 = isset($qdata["res_address_postcode"][5]) ? strtoupper($qdata["res_address_postcode"][5]) : "";
-			$r_postcode6 = isset($qdata["res_address_postcode"][6]) ? strtoupper($qdata["res_address_postcode"][6]) : "";
-			$r_postcode7 = isset($qdata["res_address_postcode"][7]) ? strtoupper($qdata["res_address_postcode"][7]) : "";
-		}
-	}
+	[$r_postcode1, $r_postcode2, $r_postcode3, $r_postcode4, $r_postcode5, $r_postcode6, $r_postcode7] = $postcodeToBoxes($qdata["res_address_postcode"] ?? '');
 
 	$path = getcwd() . "/images/case_document_images/tick.jpg";
 	$type = pathinfo($path, PATHINFO_EXTENSION);
