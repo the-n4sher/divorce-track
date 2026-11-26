@@ -2229,7 +2229,7 @@ class ConsentOrderModel extends \CodeIgniter\Model
         // from the consent_ff_questionnaire table get the following data
         // app_forename, app_surname, app_other_names, case_number, res_forename, res_surname, res_other_names
         $builder = $this->getConsentFFTable();
-        $data = $builder->select('app_forename, app_surname, app_other_names, case_number, res_forename, res_surname, res_other_names, app_gender, res_gender')
+        $data = $builder->select('app_forename, app_surname, app_other_names, case_number, res_forename, res_surname, res_other_names, app_gender, res_gender, marr_or_civ')
             ->where('user_id', $user_id)
             ->get()
             ->getRow();

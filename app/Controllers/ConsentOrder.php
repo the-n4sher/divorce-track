@@ -408,8 +408,10 @@ class ConsentOrder extends BaseController
         $TBS->Plugin(TBS_INSTALL, OPENTBS_PLUGIN); // load the OpenTBS plugin
         $TBS->SetOption(array('noerr' => true));
 
-        // We want to create a word document on the fly
-        $templatePath = getcwd() . DIRECTORY_SEPARATOR . "documents" . DIRECTORY_SEPARATOR . "CONSENT_ORDER" . DIRECTORY_SEPARATOR . "CBCS_Clean_Break.docx";
+        // Select the civil partnership version when specified in the consent order fact finder.
+        $isCivilPartnership = ($questionnaireData->marr_or_civ === "civil");
+        $templateName = $isCivilPartnership ? "CBCS_Clean_Break_CP.docx" : "CBCS_Clean_Break.docx";
+        $templatePath = getcwd() . DIRECTORY_SEPARATOR . "documents" . DIRECTORY_SEPARATOR . "CONSENT_ORDER" . DIRECTORY_SEPARATOR . $templateName;
 
         //create the applicant name
         $app_name = (isset($questionnaireData->app_forename) ? $questionnaireData->app_forename : '') . " ";
@@ -439,7 +441,7 @@ class ConsentOrder extends BaseController
         $TBS->LoadTemplate($template, OPENTBS_ALREADY_UTF8); // Also merge some [onload] automatic fields (depends of the type of document).
         // Append a random number to the file name to bust caching
         $random_number = substr((string)(time() + rand(100000, 999999)), -6);
-        $output_file_name = "CBCS_Clean_Break_" . $random_number;
+        $output_file_name = "CBCS_Clean_Break" . ($isCivilPartnership ? "_CP" : "") . "_" . $random_number;
         $TBS->Show(OPENTBS_DOWNLOAD, $output_file_name . ".docx");
         exit();
     }
