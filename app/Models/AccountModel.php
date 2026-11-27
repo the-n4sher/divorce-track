@@ -743,7 +743,7 @@ class AccountModel extends \CodeIgniter\Model
                 case 'DCO':
                 case 'QEC':
                 case 'CBC':
-                    $fees_allowed = "PackageCode IN('SCO','COF','1LA', 'COF24', 'COF25','COF26')";
+                    $fees_allowed = "PackageCode IN('SCO','COF', '1LA', 'COF24', 'COF25', 'COF26', 'BACOAF', 'SACOAF')";
                     break;
 
                 case 'PNP':
