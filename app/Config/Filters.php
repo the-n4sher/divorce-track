@@ -123,7 +123,7 @@ class Filters extends BaseFilters
         'after' => [
             //'toolbar',
             // 'honeypot',
-            'secureheaders',
+            //'secureheaders',
         ],
     ];
 
